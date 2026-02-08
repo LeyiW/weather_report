@@ -1,0 +1,41 @@
+server:
+  port: 8082
+
+# ==================== 天气邮件服务配置 ====================
+
+# 天气API配置（使用免费天气API：t.weather.itboy.net）
+weather:
+  # 城市编码，常用城市编码如下：
+  # 北京:101010100  上海:101020100  广州:101280101  深圳:101280601
+  # 成都:101270101  杭州:101210101  武汉:101200101  南京:101190101
+  # 重庆:101040100  西安:101110101  长沙:101250101  郑州:101180101
+  # 更多城市编码请查询：https://github.com/baichengzhou/weather.api/blob/master/src/main/resources/citycode-2019-08-23.json
+  city-code: "101010100"
+  city-name: "北京"
+
+# 邮件发送配置（以QQ邮箱为例，其他邮箱请修改host和port）
+spring:
+  mail:
+    # SMTP服务器地址（QQ邮箱: smtp.qq.com，163邮箱: smtp.163.com，Gmail: smtp.gmail.com）
+    host: smtp.163.com
+    port: 465
+    # 发件人邮箱账号
+    username: your-email@163.com
+    # 邮箱授权码（非登录密码，需要在邮箱设置中开启SMTP并获取授权码）
+    password: your-authorization-code
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          starttls:
+            enable: true
+            required: true
+
+# 邮件收发配置
+mail:
+  # 发件人邮箱（与上面spring.mail.username保持一致）
+  from: your-email@163.com
+  # 收件人邮箱
+  to: receiver-email@example.com
